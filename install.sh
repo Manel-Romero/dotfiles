@@ -2,19 +2,20 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET_DIR="${HOME}"
+HOME_SRC="${DOTFILES_DIR}/home"
+CONFIG_SRC="${DOTFILES_DIR}/config"
+CONFIG_DST="${XDG_CONFIG_HOME:-${HOME}/.config}"
 BACKUP_DIR="${HOME}/.dotfiles_backup/$(date +%Y%m%d_%H%M%S)"
 
 MODE="install"
 DRY_RUN=0
-PACKAGES=()
+TARGETS=()
 
 usage() {
     cat <<EOF
-Usage: $(basename "$0") [OPTIONS] [PACKAGE...]
+Usage: $(basename "$0") [OPTIONS] [TARGET...]
 
-Symlink dotfiles packages from ${DOTFILES_DIR} into ${TARGET_DIR}.
-Compatible with GNU Stow package layout.
+Symlink dotfiles from home/ -> \$HOME and config/ -> \$XDG_CONFIG_HOME.
 
 Options:
   -u, --unlink     Remove symlinks managed by this repository
@@ -22,9 +23,9 @@ Options:
   -h, --help       Show this help message
 
 Examples:
-  $(basename "$0")                 # Install all packages
-  $(basename "$0") zsh nvim niri   # Install specific packages
-  $(basename "$0") -u waybar       # Unlink a specific package
+  $(basename "$0")                    # Install everything
+  $(basename "$0") niri nvim .zshrc   # Install specific targets
+  $(basename "$0") -u waybar          # Unlink a specific target
 EOF
 }
 
@@ -38,87 +39,93 @@ while [[ $# -gt 0 ]]; do
         -n|--dry-run) DRY_RUN=1; shift ;;
         -h|--help) usage; exit 0 ;;
         -*) echo "Unknown option: $1" >&2; usage; exit 1 ;;
-        *) PACKAGES+=("$1"); shift ;;
+        *) TARGETS+=("$1"); shift ;;
     esac
 done
 
-# Discover all top-level package directories if none were specified.
-if [[ ${#PACKAGES[@]} -eq 0 ]]; then
-    while IFS= read -r -d '' dir; do
-        name="$(basename "$dir")"
-        [[ "$name" == .* ]] && continue
-        PACKAGES+=("$name")
-    done < <(find "$DOTFILES_DIR" -mindepth 1 -maxdepth 1 -type d -print0 | sort -z)
-fi
-
 backup_existing() {
-    local target="$1"
+    local dst="$1"
     local rel="$2"
     local backup_path="${BACKUP_DIR}/${rel}"
 
     if [[ $DRY_RUN -eq 1 ]]; then
-        warn "[dry-run] Would backup existing $target -> $backup_path"
+        warn "[dry-run] Would backup $dst -> $backup_path"
         return
     fi
 
     mkdir -p "$(dirname "$backup_path")"
-    mv "$target" "$backup_path"
-    warn "Backed up $target -> $backup_path"
+    mv "$dst" "$backup_path"
+    warn "Backed up $dst -> $backup_path"
 }
 
-link_file() {
+process_file() {
     local src="$1"
-    local rel="$2"
-    local dst="${TARGET_DIR}/${rel}"
+    local dst="$2"
+    local label="$3"
 
-    if [[ -L "$dst" ]] && [[ "$(readlink "$dst")" == "$src" ]]; then
-        ok "$rel (already linked)"
-        return
-    fi
-
-    if [[ -e "$dst" || -L "$dst" ]]; then
-        backup_existing "$dst" "$rel"
-    fi
-
-    if [[ $DRY_RUN -eq 1 ]]; then
-        ok "[dry-run] Would link $dst -> $src"
-        return
-    fi
-
-    mkdir -p "$(dirname "$dst")"
-    ln -sfn "$src" "$dst"
-    ok "$rel -> $src"
-}
-
-unlink_file() {
-    local src="$1"
-    local rel="$2"
-    local dst="${TARGET_DIR}/${rel}"
-
-    if [[ -L "$dst" ]] && [[ "$(readlink "$dst")" == "$src" ]]; then
+    if [[ "$MODE" == "install" ]]; then
+        if [[ -L "$dst" ]] && [[ "$(readlink "$dst")" == "$src" ]]; then
+            ok "$label (already linked)"
+            return
+        fi
+        if [[ -e "$dst" || -L "$dst" ]]; then
+            backup_existing "$dst" "$label"
+        fi
         if [[ $DRY_RUN -eq 1 ]]; then
-            ok "[dry-run] Would unlink $dst"
-        else
-            rm "$dst"
-            ok "Unlinked $rel"
+            ok "[dry-run] Would link $dst -> $src"
+            return
+        fi
+        mkdir -p "$(dirname "$dst")"
+        ln -sfn "$src" "$dst"
+        ok "$label"
+    else
+        if [[ -L "$dst" ]] && [[ "$(readlink "$dst")" == "$src" ]]; then
+            if [[ $DRY_RUN -eq 1 ]]; then
+                ok "[dry-run] Would unlink $dst"
+            else
+                rm "$dst"
+                ok "Unlinked $label"
+            fi
         fi
     fi
 }
 
-for pkg in "${PACKAGES[@]}"; do
-    pkg_dir="${DOTFILES_DIR}/${pkg}"
-    if [[ ! -d "$pkg_dir" ]]; then
-        warn "Package '$pkg' not found, skipping."
-        continue
-    fi
+process_tree() {
+    local src_root="$1"
+    local dst_root="$2"
+    local path="$3"
 
-    log "${MODE^}: $pkg"
-    while IFS= read -r -d '' src; do
-        rel="${src#"${pkg_dir}/"}"
-        if [[ "$MODE" == "install" ]]; then
-            link_file "$src" "$rel"
-        else
-            unlink_file "$src" "$rel"
+    if [[ -d "$path" ]]; then
+        while IFS= read -r -d '' file; do
+            local rel="${file#"${src_root}/"}"
+            process_file "$file" "${dst_root}/${rel}" "$rel"
+        done < <(find "$path" \( -type f -o -type l \) -print0 | sort -z)
+    elif [[ -e "$path" ]]; then
+        local rel="${path#"${src_root}/"}"
+        process_file "$path" "${dst_root}/${rel}" "$rel"
+    fi
+}
+
+if [[ ${#TARGETS[@]} -eq 0 ]]; then
+    log "${MODE^}: home -> ${HOME}"
+    process_tree "$HOME_SRC" "$HOME" "$HOME_SRC"
+    log "${MODE^}: config -> ${CONFIG_DST}"
+    process_tree "$CONFIG_SRC" "$CONFIG_DST" "$CONFIG_SRC"
+else
+    for target in "${TARGETS[@]}"; do
+        matched=0
+        if [[ -e "${HOME_SRC}/${target}" ]]; then
+            log "${MODE^}: home/${target}"
+            process_tree "$HOME_SRC" "$HOME" "${HOME_SRC}/${target}"
+            matched=1
         fi
-    done < <(find "$pkg_dir" \( -type f -o -type l \) -print0 | sort -z)
-done
+        if [[ -e "${CONFIG_SRC}/${target}" ]]; then
+            log "${MODE^}: config/${target}"
+            process_tree "$CONFIG_SRC" "$CONFIG_DST" "${CONFIG_SRC}/${target}"
+            matched=1
+        fi
+        if [[ $matched -eq 0 ]]; then
+            warn "Target '$target' not found in home/ or config/, skipping."
+        fi
+    done
+fi

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Backups & temp files
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local runtime state
+vifminfo.json

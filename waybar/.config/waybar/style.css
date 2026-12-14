@@ -1,0 +1,144 @@
+/* Plum Neon - Fun & Playful */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  min-width: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #f3ecf8;
+}
+
+/* Soft floating pills (no hard borders) */
+#workspaces,
+#clock,
+#tray,
+#cpu,
+#memory,
+#network,
+#backlight,
+#wireplumber,
+#battery {
+  background-color: rgba(30, 23, 38, 0.90);
+  border-radius: 16px;
+  padding: 2px 13px;
+  margin: 0;
+  transition: all 0.15s ease;
+}
+
+/* Icon workspaces (no box) */
+#workspaces {
+  padding: 2px 10px;
+}
+
+#workspaces button {
+  color: #8d79a8;
+  background: transparent;
+  padding: 0 7px;
+  margin: 0 1px;
+  font-size: 15px;
+}
+
+#workspaces button:hover {
+  color: #f4a3c8;
+  background: transparent;
+}
+
+#workspaces button.active {
+  color: #ffbe3b;
+  background: transparent;
+}
+
+#workspaces button.urgent {
+  color: #ff7eb6;
+  background: transparent;
+}
+
+/* Center: clock */
+#clock {
+  color: #f3ecf8;
+  background-color: rgba(40, 31, 51, 0.94);
+  padding: 2px 16px;
+}
+
+#clock:hover {
+  background-color: #3a2d4a;
+  color: #ff7eb6;
+}
+
+/* Right */
+#tray {
+  padding: 2px 10px;
+}
+
+#cpu {
+  color: #c792ff;
+}
+
+#memory {
+  color: #ff7eb6;
+}
+
+#network {
+  color: #6ee79a;
+}
+
+#network.disconnected {
+  color: #e667b5;
+}
+
+#backlight {
+  color: #b8f27c;
+}
+
+#wireplumber {
+  color: #f4a3c8;
+}
+
+#wireplumber.muted {
+  color: #8d79a8;
+}
+
+#battery {
+  color: #7ce8ff;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: #6ee79a;
+}
+
+#battery.warning:not(.charging) {
+  color: #ffbe3b;
+}
+
+#battery.critical:not(.charging) {
+  color: #ff5c8a;
+}
+
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#backlight:hover,
+#wireplumber:hover,
+#battery:hover {
+  background-color: #3a2d4a;
+}
+
+tooltip {
+  background-color: #1e1726;
+  border: 1px solid #53416b;
+  border-radius: 10px;
+  color: #f3ecf8;
+}
+
+tooltip label {
+  color: #f3ecf8;
+  padding: 4px;
+}

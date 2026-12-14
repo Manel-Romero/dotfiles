@@ -1,0 +1,27 @@
+# Plum Neon - Mako (Bottom Center Pro)
+font=JetBrainsMono Nerd Font 13
+anchor=bottom-center
+outer-margin=0,0,48,0
+margin=10
+width=480
+height=150
+max-visible=3
+layer=overlay
+
+background-color=#1e1726f2
+text-color=#f3ecf8
+border-color=#53416b
+border-size=1
+border-radius=12
+padding=16,20
+progress-color=over #3a2d4a
+
+format=<b>%s</b>\n<span foreground='#cbbde0'>%b</span>
+default-timeout=5000
+icons=1
+icon-path=/usr/share/icons/Adwaita:/usr/share/icons/hicolor
+max-history=50
+
+[urgency=high]
+border-color=#ff7eb6
+default-timeout=0

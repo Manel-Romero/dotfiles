@@ -1,6 +1,6 @@
 typeset -U path
 
-[ -z "${XDG_CACHE_HOME:-}" ] && [ -r "$HOME/.profile" ] && . "$HOME/.profile"
+[ -z "${GNUPGHOME:-}" ] && [ -r "$HOME/.profile" ] && . "$HOME/.profile"
 
 mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/zsh"
 HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"

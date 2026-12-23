@@ -71,3 +71,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export EDITOR=nvim
 export VISUAL=nvim
 export PAGER=less
+
+for f in "${XDG_CONFIG_HOME:-$HOME/.config}"/zsh/*.zsh(N); do
+    source "$f"
+done

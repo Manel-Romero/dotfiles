@@ -40,7 +40,7 @@ build_prompt() {
 export XCURSOR_THEME="simple-minimal-right-angle"
 export XCURSOR_SIZE="72"
 
-alias clear='clear && printf "\e[3J"'
+alias clear='printf "\e[H\e[2J\e[3J"'
 alias ssh='TERM=xterm-256color ssh'
 
 export GOPATH="${XDG_DATA_HOME:-$HOME/.local/share}/go"

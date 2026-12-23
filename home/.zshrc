@@ -35,15 +35,16 @@ build_prompt() {
 }
 
 # CUSTOM
+[ -z "${XDG_CACHE_HOME:-}" ] && [ -r "$HOME/.profile" ] && . "$HOME/.profile"
+
 export XCURSOR_THEME="simple-minimal-right-angle"
 export XCURSOR_SIZE="72"
 
 alias clear='clear && printf "\e[3J"'
 alias ssh='TERM=xterm-256color ssh'
 
-export GOPATH=$HOME/.local/share/go
-export PATH=$PATH:$GOPATH/bin
-export PATH="$PATH:/home/manel/.local/bin"
+export GOPATH="${XDG_DATA_HOME:-$HOME/.local/share}/go"
+export PATH="$HOME/.local/bin:$PATH:$GOPATH/bin"
 
 export ANDROID_HOME=$HOME/.android/sdk
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin

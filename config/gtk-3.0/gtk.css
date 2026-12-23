@@ -1,0 +1,149 @@
+/* GTK3 palette */
+
+@define-color theme_bg_color #1e1726;
+@define-color theme_fg_color #f3ecf8;
+@define-color theme_base_color #1e1726;
+@define-color theme_text_color #f3ecf8;
+@define-color theme_selected_bg_color #ff7eb6;
+@define-color theme_selected_fg_color #1e1726;
+@define-color insensitive_bg_color #281f33;
+@define-color insensitive_fg_color #8d79a8;
+@define-color insensitive_base_color #1e1726;
+@define-color theme_unfocused_bg_color #1e1726;
+@define-color theme_unfocused_fg_color #cbbde0;
+@define-color theme_unfocused_base_color #1e1726;
+@define-color theme_unfocused_text_color #cbbde0;
+@define-color theme_unfocused_selected_bg_color #3d2f4d;
+@define-color theme_unfocused_selected_fg_color #f3ecf8;
+
+@define-color borders #3d2f4d;
+@define-color unfocused_borders #281f33;
+
+@define-color window_bg_color #1e1726;
+@define-color window_fg_color #f3ecf8;
+@define-color view_bg_color #1e1726;
+@define-color view_fg_color #f3ecf8;
+@define-color headerbar_bg_color #281f33;
+@define-color headerbar_fg_color #f3ecf8;
+@define-color headerbar_border_color #3d2f4d;
+@define-color popover_bg_color #281f33;
+@define-color popover_fg_color #f3ecf8;
+@define-color card_bg_color #281f33;
+@define-color card_fg_color #f3ecf8;
+@define-color sidebar_bg_color #281f33;
+@define-color sidebar_fg_color #f3ecf8;
+
+@define-color accent_bg_color #ff7eb6;
+@define-color accent_fg_color #1e1726;
+@define-color accent_color #ff7eb6;
+@define-color success_color #6ee79a;
+@define-color warning_color #f4a3c8;
+@define-color error_color #ff7eb6;
+
+* {
+    font-weight: 400;
+}
+
+window, dialog, .background,
+notebook, notebook > stack, stack, viewport, scrolledwindow, frame, paned {
+    background-color: #1e1726;
+    background-image: none;
+    color: #f3ecf8;
+}
+
+label, checkbutton, radiobutton {
+    color: #f3ecf8;
+}
+
+*:disabled {
+    color: #8d79a8;
+}
+
+headerbar, menubar, toolbar, .toolbar, statusbar, notebook > header, actionbar {
+    background-color: #281f33;
+    background-image: none;
+    color: #f3ecf8;
+    border-color: #3d2f4d;
+}
+
+notebook > header > tabs > tab {
+    background-color: #281f33;
+    background-image: none;
+    color: #cbbde0;
+}
+
+notebook > header > tabs > tab:checked {
+    background-color: #1e1726;
+    color: #ff7eb6;
+    border-bottom: 2px solid #ff7eb6;
+}
+
+menu, .menu, popover, .popover {
+    background-color: #281f33;
+    background-image: none;
+    color: #f3ecf8;
+    border: 1px solid #8d79a8;
+}
+
+menuitem:hover, menuitem:selected, row:selected, treeview.view:selected, *:selected {
+    background-color: #ff7eb6;
+    background-image: none;
+    color: #1e1726;
+}
+
+entry, combobox, combobox > box, combobox button, spinbutton, spinbutton entry {
+    background-color: #281f33;
+    background-image: none;
+    color: #f3ecf8;
+    border-color: #8d79a8;
+    box-shadow: none;
+}
+
+entry:focus, combobox:focus {
+    border-color: #ff7eb6;
+}
+
+button {
+    background-color: #281f33;
+    background-image: none;
+    color: #f3ecf8;
+    border: 1px solid #8d79a8;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+button:hover {
+    background-color: #362a45;
+    background-image: none;
+    border-color: #ff7eb6;
+    color: #ff7eb6;
+}
+
+button:checked, button:active {
+    background-color: #a875ff;
+    background-image: none;
+    color: #1e1726;
+    border-color: #a875ff;
+}
+
+button:disabled {
+    background-color: #241c2e;
+    background-image: none;
+    color: #8d79a8;
+    border-color: #3d2f4d;
+}
+
+treeview.view, list, .view, iconview {
+    background-color: #1e1726;
+    background-image: none;
+    color: #f3ecf8;
+}
+
+scrollbar slider {
+    background-color: #8d79a8;
+    background-image: none;
+}
+
+scrollbar slider:hover {
+    background-color: #c792ff;
+}

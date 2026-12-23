@@ -1,0 +1,30 @@
+/* GTK4 palette */
+
+@define-color window_bg_color #1e1726;
+@define-color window_fg_color #f3ecf8;
+@define-color view_bg_color #1e1726;
+@define-color view_fg_color #f3ecf8;
+@define-color headerbar_bg_color #281f33;
+@define-color headerbar_fg_color #f3ecf8;
+@define-color headerbar_border_color #3d2f4d;
+@define-color popover_bg_color #281f33;
+@define-color popover_fg_color #f3ecf8;
+@define-color dialog_bg_color #1e1726;
+@define-color dialog_fg_color #f3ecf8;
+@define-color card_bg_color #281f33;
+@define-color card_fg_color #f3ecf8;
+@define-color sidebar_bg_color #281f33;
+@define-color sidebar_fg_color #f3ecf8;
+@define-color secondary_sidebar_bg_color #1e1726;
+@define-color secondary_sidebar_fg_color #cbbde0;
+
+@define-color accent_bg_color #ff7eb6;
+@define-color accent_fg_color #1e1726;
+@define-color accent_color #ff7eb6;
+@define-color success_color #6ee79a;
+@define-color warning_color #f4a3c8;
+@define-color error_color #ff7eb6;
+
+* {
+    font-weight: 400;
+}

@@ -61,6 +61,10 @@ environment {
     HYPRCURSOR_THEME "simple-minimal-right-angle"
     HYPRCURSOR_SIZE "72"
     LANG "C.UTF-8"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    TERMINAL "foot"
+    EDITOR "nvim"
+    VISUAL "nvim"
 }
 
 window-rule {
@@ -75,6 +79,13 @@ window-rule {
     open-floating true
     default-column-width { fixed 800; }
     default-window-height { fixed 500; }
+}
+
+window-rule {
+    match app-id="Dorion"
+
+    default-column-width { proportion 0.5; }
+    max-width 945
 }
 
 cursor {
@@ -102,6 +113,11 @@ binds {
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+
+    XF86MonBrightnessUp         allow-when-locked=true { spawn "/home/manel/.config/niri/brightness.sh" "5%+"; }
+    XF86MonBrightnessDown       allow-when-locked=true { spawn "/home/manel/.config/niri/brightness.sh" "5%-"; }
+    Mod+Alt+Up                  allow-when-locked=true { spawn "brightnessctl" "-q" "set" "1%+"; }
+    Mod+Alt+Down                allow-when-locked=true { spawn "brightnessctl" "-q" "set" "1%-"; }
     
     Mod+Shift+N { spawn-sh "killall wlsunset || wlsunset -l 39.47 -L -0.38"; }
     Mod+N { spawn "/home/manel/.config/niri/notif-menu.sh"; }

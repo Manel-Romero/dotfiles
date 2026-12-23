@@ -5,8 +5,16 @@ export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 
+# XDG directories for tools
+export CARGO_HOME="$XDG_DATA_HOME/cargo"
+export GNUPGHOME="$XDG_DATA_HOME/gnupg"
+export PASSWORD_STORE_DIR="$XDG_DATA_HOME/pass"
+export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
+export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+export NODE_REPL_HISTORY="$XDG_STATE_HOME/node/repl_history"
+
 # User paths
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.local/bin:$CARGO_HOME/bin:$PATH"
 
 # Caches under XDG_CACHE_HOME
 export npm_config_cache="$XDG_CACHE_HOME/npm"

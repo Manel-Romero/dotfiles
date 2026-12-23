@@ -2,7 +2,12 @@ typeset -U path
 
 [ -z "${XDG_CACHE_HOME:-}" ] && [ -r "$HOME/.profile" ] && . "$HOME/.profile"
 
-export ZSH="$HOME/.oh-my-zsh"
+mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/zsh"
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+HISTSIZE=10000
+SAVEHIST=10000
+
+export ZSH="${XDG_DATA_HOME:-$HOME/.local/share}/oh-my-zsh"
 ZSH_THEME="agnoster"
 plugins=(git)
 zstyle ':omz:update' mode disabled

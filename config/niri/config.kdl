@@ -65,6 +65,8 @@ environment {
     TERMINAL "foot"
     EDITOR "nvim"
     VISUAL "nvim"
+    GNUPGHOME "/home/manel/.local/share/gnupg"
+    PASSWORD_STORE_DIR "/home/manel/.local/share/pass"
 }
 
 window-rule {
